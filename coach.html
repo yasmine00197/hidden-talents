@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI coach — Hidden Talents</title>
+<meta name="description" content="Ask the coach about your plan, your streak, your result and what to do next.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="coach" data-auth="user">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="floral floral--tr" data-floral="rose" aria-hidden="true"></div>
+      <div class="page-head__inner">
+        <p class="kicker">AI coach</p>
+        <h1>Ask about your own work</h1>
+        <p class="lead">The coach answers from your plan, your streak and your last result. Scripted replies, not a language model.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="card card--flush chat-shell">
+        <div class="chat-head">
+          <span class="icon-round" aria-hidden="true" data-icon="chat"></span>
+          <div class="chat-head__meta">
+            <strong>Coach</strong>
+            <span class="small muted">Reads your plan, tasks and result</span>
+          </div>
+          <span class="spacer"></span>
+          <span class="pill pill--ok">Online</span>
+        </div>
+
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation with the coach"></div>
+
+        <form class="chat-form" id="chat-form">
+          <div class="chat-quick" id="chat-quick">
+            <button class="chip" type="button">What should I do next?</button>
+            <button class="chip" type="button">Explain my result</button>
+            <button class="chip" type="button">How does my streak work?</button>
+            <button class="chip" type="button">Which resource first?</button>
+          </div>
+          <div class="chat-form__row">
+            <label class="sr-only" for="chat-input">Message the coach</label>
+            <textarea class="textarea" id="chat-input" rows="1" placeholder="Ask the coach anything about your plan" maxlength="400"></textarea>
+            <button class="btn" type="submit" id="chat-send">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/coach.js"></script>
+</body>
+</html>

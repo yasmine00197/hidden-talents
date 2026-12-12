@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent assessment — Hidden Talents</title>
+<meta name="description" content="Take the Hidden Talents assessment: ten challenge questions across five skill categories.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="assessment" data-auth="user">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="assess-shell">
+      <div class="assess-top">
+        <a class="btn btn--quiet btn--sm" href="index.html">&larr; Leave for now</a>
+        <span class="pill" id="attempt-pill">Starting a new attempt</span>
+      </div>
+
+      <div class="card card--pad-lg">
+        <div class="assess-progress">
+          <div class="assess-progress__meta">
+            <span id="step-label">Question 1 of 10</span>
+            <span id="cat-label">Programming</span>
+          </div>
+          <div class="bar" role="progressbar" aria-labelledby="step-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress">
+            <div class="bar__fill" id="bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <p class="kicker" id="challenge-label">Code Sense</p>
+        <h1 class="question-text" id="question-text">Loading the question…</h1>
+
+        <div class="opt-list" id="options" role="radiogroup" aria-labelledby="question-text"></div>
+
+        <div class="assess-nav">
+          <button class="btn btn--quiet" id="back-btn" type="button">&larr; Back</button>
+          <span class="small muted" id="hint">Pick the answer closest to what you would actually do.</span>
+          <button class="btn" id="next-btn" type="button" disabled>Next</button>
+        </div>
+      </div>
+
+      <p class="small muted" style="margin-top:16px;text-align:center">Your answers stay in this browser. Nothing is sent anywhere.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/assessment.js"></script>
+</body>
+</html>

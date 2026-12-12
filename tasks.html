@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily tasks — Hidden Talents</title>
+<meta name="description" content="Your daily tasks: tick one off, earn points, keep the streak alive.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tasks" data-auth="user">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="floral floral--tr" data-floral="rose" aria-hidden="true"></div>
+      <div class="page-head__inner">
+        <p class="kicker">Daily tasks</p>
+        <h1>One task at a time</h1>
+        <p class="lead">Every task you finish adds points and keeps your streak alive. Unchecking one takes the points back.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="grid grid--sidebar">
+        <div class="stack">
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2 style="font-size:1.3rem">Your tasks</h2>
+                <p class="small muted" id="task-count">Loading…</p>
+              </div>
+              <div class="row" style="gap:6px" id="filters" role="group" aria-label="Filter tasks">
+                <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="open" aria-pressed="false">Open</button>
+                <button class="chip" type="button" data-filter="done" aria-pressed="false">Done</button>
+              </div>
+            </div>
+            <div class="stack stack--sm" id="task-list"></div>
+            <form class="row mt-24" id="add-form" style="gap:10px;align-items:flex-start">
+              <div class="field" style="flex:1 1 220px;min-width:0">
+                <label class="sr-only" for="new-task">New task</label>
+                <input class="input" id="new-task" maxlength="120" placeholder="Add a task of your own">
+              </div>
+              <button class="btn btn--ghost" type="submit">Add task</button>
+            </form>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <div class="card">
+            <p class="kicker">Today</p>
+            <div class="snap-stats" style="margin-top:12px">
+              <div class="stat"><span class="stat__label">Points</span><span class="stat__value" id="stat-points">0</span></div>
+              <div class="stat"><span class="stat__label">Streak</span><span class="stat__value" id="stat-streak">0</span></div>
+            </div>
+            <div class="bar-row mt-16">
+              <div class="bar-row__top"><span class="bar-row__name">Finished</span><span class="bar-row__val" id="stat-done">0 of 0</span></div>
+              <div class="bar"><div class="bar__fill" id="done-bar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="card card--tint">
+            <p class="kicker">Keep it small</p>
+            <p class="small mt-8">Two tasks done today is better than seven planned. The streak counts days you finished something, not days you planned something.</p>
+            <a class="link small" href="progress.html">See your streak</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/tasks.js"></script>
+</body>
+</html>

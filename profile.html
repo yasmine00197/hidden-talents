@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your profile — Hidden Talents</title>
+<meta name="description" content="Manage your Hidden Talents profile, email and password.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="profile" data-auth="user">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="floral floral--tr" data-floral="rose" aria-hidden="true"></div>
+      <div class="page-head__inner">
+        <p class="kicker">Profile</p>
+        <h1>Your account</h1>
+        <p class="lead">The name and email on your account, and the password you sign in with.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="grid grid--sidebar">
+        <div class="stack stack--lg">
+          <div class="card">
+            <div class="row" style="gap:16px;align-items:center">
+              <span class="avatar avatar--lg" id="profile-avatar" aria-hidden="true">YM</span>
+              <div class="snap-head__meta">
+                <span class="snap-name" id="profile-name">—</span>
+                <span class="snap-mail" id="profile-email">—</span>
+                <span class="row" style="gap:8px;margin-top:6px">
+                  <span class="pill" id="profile-role">Student</span>
+                  <span class="pill pill--outline" id="profile-joined">—</span>
+                </span>
+              </div>
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+            <form id="profile-form" novalidate>
+              <div class="stack">
+                <div class="form-note form-note--ok" id="profile-ok" hidden>
+                  <span aria-hidden="true" data-icon="checkCircle"></span><span>Saved.</span>
+                </div>
+                <div class="field">
+                  <label for="p-name">Full name</label>
+                  <input class="input" id="p-name" name="name" autocomplete="name" required>
+                  <span class="field-error" id="p-name-error"></span>
+                </div>
+                <div class="field">
+                  <label for="p-email">Email</label>
+                  <input class="input" id="p-email" name="email" type="email" autocomplete="email" required>
+                  <span class="field-hint">This is also the address you sign in with.</span>
+                  <span class="field-error" id="p-email-error"></span>
+                </div>
+                <div class="row">
+                  <button class="btn btn--sm" type="submit">Save changes</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <p class="kicker">Security</p>
+                <h2 style="font-size:1.3rem">Change password</h2>
+              </div>
+            </div>
+            <form id="password-form" novalidate>
+              <div class="stack">
+                <div class="form-note form-note--error" id="pw-error" role="alert" hidden>
+                  <span aria-hidden="true" data-icon="alert"></span><span id="pw-error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="p-current">Current password</label>
+                  <input class="input" id="p-current" type="password" autocomplete="current-password" required>
+                  <span class="field-error" id="p-current-error"></span>
+                </div>
+                <div class="field">
+                  <label for="p-next">New password</label>
+                  <input class="input" id="p-next" type="password" autocomplete="new-password" required>
+                  <span class="field-hint">At least 8 characters.</span>
+                  <span class="field-error" id="p-next-error"></span>
+                </div>
+                <div class="field">
+                  <label for="p-confirm">Confirm new password</label>
+                  <input class="input" id="p-confirm" type="password" autocomplete="new-password" required>
+                  <span class="field-error" id="p-confirm-error"></span>
+                </div>
+                <div class="row">
+                  <button class="btn btn--sm" type="submit">Update password</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <div class="card">
+            <p class="kicker">At a glance</p>
+            <div class="snap-stats" style="margin-top:12px">
+              <div class="stat"><span class="stat__label">Points</span><span class="stat__value" id="p-points">0</span></div>
+              <div class="stat"><span class="stat__label">Streak</span><span class="stat__value" id="p-streak">0</span></div>
+              <div class="stat"><span class="stat__label">Tasks done</span><span class="stat__value" id="p-tasks">0</span></div>
+              <div class="stat"><span class="stat__label">Attempts</span><span class="stat__value" id="p-attempts">0</span></div>
+            </div>
+            <a class="btn btn--ghost btn--sm btn--block mt-16" href="progress.html">See full progress</a>
+          </div>
+
+          <div class="card">
+            <p class="kicker">Session</p>
+            <p class="small mt-8" id="session-note">—</p>
+            <button class="btn btn--ghost btn--sm btn--block mt-16" type="button" id="sign-out">
+              <span aria-hidden="true" data-icon="logout"></span>Sign out
+            </button>
+          </div>
+
+          <div class="card card--tint">
+            <p class="kicker">This is a demo</p>
+            <p class="small mt-8">Everything lives in this browser only. Resetting the demo data from the footer puts the accounts back exactly as they started.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/profile.js"></script>
+</body>
+</html>

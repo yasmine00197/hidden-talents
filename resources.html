@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning resources — Hidden Talents</title>
+<meta name="description" content="Courses, documentation and practice, grouped by skill category.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="resources" data-auth="user">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="floral floral--tr" data-floral="rose" aria-hidden="true"></div>
+      <div class="page-head__inner">
+        <p class="kicker">Learning resources</p>
+        <h1>Somewhere to point the plan</h1>
+        <p class="lead">A short list on purpose. Pick one, finish it, then come back for the next.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="card card--flat" style="padding:16px 18px">
+        <div class="row" style="gap:10px">
+          <div class="field" style="flex:1 1 240px;min-width:0">
+            <label class="sr-only" for="resource-search">Search resources</label>
+            <input class="input" id="resource-search" type="search" placeholder="Search by title, type or category">
+          </div>
+          <div id="category-filters" class="row" style="gap:6px" role="group" aria-label="Filter by category"></div>
+        </div>
+      </div>
+
+      <p class="small muted mt-16" id="resource-count">Loading…</p>
+      <div class="grid grid--2 mt-12" id="resource-grid"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/resources.js"></script>
+</body>
+</html>

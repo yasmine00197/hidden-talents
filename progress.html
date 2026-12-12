@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress and badges — Hidden Talents</title>
+<meta name="description" content="Points, streaks, badges and every assessment attempt in one place.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="progress" data-auth="user">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="floral floral--tr" data-floral="rose" aria-hidden="true"></div>
+      <div class="page-head__inner">
+        <p class="kicker">Progress</p>
+        <h1>The part that is easy to lose track of</h1>
+        <p class="lead">Points, streaks and badges, all counted from the tasks you actually finished.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="grid grid--4" id="stat-row"></div>
+
+      <div class="grid grid--sidebar mt-24">
+        <div class="stack stack--lg">
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <p class="kicker">Last seven days</p>
+                <h2 style="font-size:1.3rem">Points earned</h2>
+              </div>
+              <span class="pill" id="week-total">0 points</span>
+            </div>
+            <div class="week" id="week" role="img" aria-label="Points earned over the last seven days"></div>
+            <p class="small muted mt-16">A day with no bar is a day with nothing finished. It happens. The streak starts again from the next task.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <p class="kicker">AssessmentAttempt</p>
+                <h2 style="font-size:1.3rem">Every attempt</h2>
+              </div>
+            </div>
+            <div id="attempt-list"></div>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <div class="card">
+            <p class="kicker">Streak</p>
+            <div class="row mt-12" style="gap:16px;align-items:center">
+              <span class="icon-round" aria-hidden="true" data-icon="flame"></span>
+              <div>
+                <div class="stat__value" id="streak-value">0</div>
+                <span class="small muted">days in a row</span>
+              </div>
+            </div>
+            <p class="small mt-16" id="streak-note"></p>
+          </div>
+
+          <div class="card">
+            <p class="kicker">Next badge</p>
+            <div class="row mt-12" style="gap:14px;align-items:center" id="next-badge"></div>
+          </div>
+
+          <div class="card card--tint">
+            <p class="kicker">Where points come from</p>
+            <ul class="list mt-12">
+              <li class="list__item"><div class="list__body"><span class="list__title">Finishing a task</span><span class="list__meta">10 to 20 points, set per task</span></div></li>
+              <li class="list__item"><div class="list__body"><span class="list__title">Finishing an assessment</span><span class="list__meta">Half your score, so up to 50</span></div></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="card mt-24">
+        <div class="card__head">
+          <div>
+            <p class="kicker">Achievements</p>
+            <h2 style="font-size:1.3rem">Badges</h2>
+          </div>
+          <span class="pill" id="badge-count">0 of 8</span>
+        </div>
+        <div class="badge-grid" id="badge-grid"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/progress.js"></script>
+</body>
+</html>

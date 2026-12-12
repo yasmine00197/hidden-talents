@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning plan — Hidden Talents</title>
+<meta name="description" content="Your learning plan: one goal, tasks grouped by day, and ideas taken from your result.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="plan" data-auth="user">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="floral floral--tr" data-floral="rose" aria-hidden="true"></div>
+      <div class="page-head__inner">
+        <p class="kicker">Learning plan</p>
+        <h1>A goal, and the days it takes</h1>
+        <p class="lead">The goal is one sentence. The tasks under it are small enough to finish on a bad day.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="grid grid--sidebar">
+        <div class="stack stack--lg">
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <p class="kicker">LearningPlan</p>
+                <h2 style="font-size:1.3rem">Your goal</h2>
+              </div>
+              <span class="pill" id="plan-meta">—</span>
+            </div>
+            <form id="goal-form">
+              <div class="field">
+                <label for="goal">One sentence, in your own words</label>
+                <input class="input" id="goal" maxlength="140" placeholder="What are you trying to get better at?">
+              </div>
+              <div class="row mt-12">
+                <button class="btn btn--sm" type="submit">Save goal</button>
+                <span class="small muted">Saving rewrites the plan header only. Your tasks stay.</span>
+              </div>
+            </form>
+          </div>
+
+          <div id="plan-days" class="stack stack--lg"></div>
+        </div>
+
+        <aside class="stack">
+          <div class="card">
+            <p class="kicker">Progress on this plan</p>
+            <div class="bar-row mt-12">
+              <div class="bar-row__top"><span class="bar-row__name">Tasks finished</span><span class="bar-row__val" id="plan-done">0 of 0</span></div>
+              <div class="bar"><div class="bar__fill" id="plan-bar" style="width:0%"></div></div>
+            </div>
+            <a class="btn btn--ghost btn--sm btn--block mt-16" href="tasks.html">Go to daily tasks</a>
+          </div>
+
+          <div class="card" id="ideas-card" hidden>
+            <p class="kicker">Ideas from your result</p>
+            <h3 class="mt-8" id="ideas-title">Start here</h3>
+            <p class="small" id="ideas-text"></p>
+            <div class="stack stack--sm mt-12" id="ideas-list"></div>
+          </div>
+
+          <div class="card card--tint">
+            <p class="kicker">No result yet?</p>
+            <p class="small mt-8">The plan works on its own, but the assessment tells you which category deserves the first week.</p>
+            <a class="link small" href="assessment.html">Take the assessment</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/plan.js"></script>
+</body>
+</html>

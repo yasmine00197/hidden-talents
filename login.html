@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Hidden Talents</title>
+<meta name="description" content="Sign in to Hidden Talents to keep your learning plan and streak going.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="auth">
+      <div class="card">
+        <div class="auth__head">
+          <span class="icon-round" aria-hidden="true" data-icon="lock"></span>
+          <h1 style="font-size:1.75rem">Welcome back</h1>
+          <p class="small muted">Sign in to pick up your plan where you left it.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="stack">
+            <div class="form-note form-note--error" id="form-error" role="alert" hidden>
+              <span aria-hidden="true" data-icon="alert"></span><span id="form-error-text"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <span class="field-error" id="email-error"></span>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+              <span class="field-error" id="password-error"></span>
+            </div>
+            <button class="btn btn--block" type="submit">Sign in</button>
+          </div>
+        </form>
+
+        <div class="demo-box">
+          <span><strong>Demo accounts</strong>, no typing needed</span>
+          <div class="row" style="gap:8px">
+            <button class="chip" type="button" data-demo="student">Student demo</button>
+            <button class="chip" type="button" data-demo="admin">Admin demo</button>
+          </div>
+          <div class="demo-row"><span class="demo-label">Student</span><code>yasmine@hiddentalents.app</code><code>demo1234</code></div>
+          <div class="demo-row"><span class="demo-label">Admin</span><code>admin@hiddentalents.app</code><code>admin123</code></div>
+        </div>
+
+        <p class="auth__foot">New here? <a class="link" href="register.html">Create an account</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/login.js"></script>
+</body>
+</html>

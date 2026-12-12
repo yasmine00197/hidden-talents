@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Talents — discover the talent you have not named yet</title>
+<meta name="description" content="Hidden Talents is a learning platform: take a talent assessment, get a plan that fits your result, and work through one task a day with an AI coach.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <section class="wrap">
+    <div class="hero-wrap">
+      <div class="floral floral--page" data-floral="rose" aria-hidden="true"></div>
+      <div class="hero">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="kicker">Web Development project</p>
+          <h1>Find the talent you have <em>not named</em> yet.</h1>
+          <p class="lead">Hidden Talents is a small learning platform. Take a talent assessment, read an honest result, and follow a plan that fits it, one task a day, with a coach to ask when you get stuck.</p>
+          <div class="hero__actions">
+            <a class="btn" href="assessment.html">Take the assessment</a>
+            <a class="btn btn--ghost" href="register.html">Create an account</a>
+          </div>
+          <p class="small muted">Five skill categories, five challenges, ten questions. About four minutes.</p>
+        </div>
+        <div class="hero__aside" id="snapshot" aria-live="polite"></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="features-title">
+    <div class="section-head">
+      <p class="kicker">What is inside</p>
+      <h2 id="features-title">Six screens, one loop</h2>
+      <p class="lead">Each screen answers one question: where am I, what do I do next, and what changed since last time.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card feature">
+        <span class="icon-round" aria-hidden="true" data-icon="compass"></span>
+        <h3>Talent assessment</h3>
+        <p>Ten challenge questions across five categories, one at a time, with your progress kept as you go.</p>
+        <a class="feature__link" href="assessment.html">Start the assessment</a>
+      </article>
+      <article class="card feature">
+        <span class="icon-round" aria-hidden="true" data-icon="target"></span>
+        <h3>Honest result</h3>
+        <p>A score, written feedback, and a per-category bar so you can see which skill carried you and which held you back.</p>
+        <a class="feature__link" href="result.html">See a result</a>
+      </article>
+      <article class="card feature">
+        <span class="icon-round" aria-hidden="true" data-icon="calendar"></span>
+        <h3>Learning plan</h3>
+        <p>Your goal in one sentence, then tasks grouped by day. Edit the goal and the plan follows.</p>
+        <a class="feature__link" href="plan.html">Open the plan</a>
+      </article>
+      <article class="card feature">
+        <span class="icon-round icon-round--leaf" aria-hidden="true" data-icon="checkCircle"></span>
+        <h3>Daily tasks</h3>
+        <p>One checkbox at a time. Every task you finish adds points and keeps your streak alive.</p>
+        <a class="feature__link" href="tasks.html">Go to today</a>
+      </article>
+      <article class="card feature">
+        <span class="icon-round icon-round--leaf" aria-hidden="true" data-icon="book"></span>
+        <h3>Learning resources</h3>
+        <p>Courses, docs and practice, grouped by category, so the plan has somewhere to point.</p>
+        <a class="feature__link" href="resources.html">Browse resources</a>
+      </article>
+      <article class="card feature">
+        <span class="icon-round" aria-hidden="true" data-icon="chat"></span>
+        <h3>AI coach</h3>
+        <p>A chat screen that answers questions about your plan, your streak and your result. Scripted, not a real model.</p>
+        <a class="feature__link" href="coach.html">Ask the coach</a>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider" aria-hidden="true"><svg viewBox="0 0 120 26" fill="none"><use href="#ht-divider"/></svg></div></div>
+
+  <section class="wrap section" id="diagrams" aria-labelledby="diagrams-title">
+    <div class="section-head">
+      <p class="kicker">For the discussion</p>
+      <h2 id="diagrams-title">How this site maps to the diagrams</h2>
+      <p class="lead">Every page here traces back to a use case, and every stored field comes from a class in the class diagram. Nothing is invented along the way.</p>
+    </div>
+
+    <div class="grid grid--2 grid--top">
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <p class="kicker">Use case diagram</p>
+            <h3>Use case to page</h3>
+          </div>
+          <span class="pill">3 actors</span>
+        </div>
+        <ul class="list">
+          <li class="list__item"><div class="list__body"><span class="list__title">Register and log in</span><span class="list__meta">User</span></div><a class="link small" href="register.html">register.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Manage profile</span><span class="list__meta">User</span></div><a class="link small" href="profile.html">profile.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Take talent assessment</span><span class="list__meta">User, AI Coach</span></div><a class="link small" href="assessment.html">assessment.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">View talent result</span><span class="list__meta">User, AI Coach</span></div><a class="link small" href="result.html">result.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Follow learning plan</span><span class="list__meta">User</span></div><a class="link small" href="plan.html">plan.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Complete daily tasks</span><span class="list__meta">User</span></div><a class="link small" href="tasks.html">tasks.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Browse learning resources</span><span class="list__meta">User</span></div><a class="link small" href="resources.html">resources.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Chat with the AI coach</span><span class="list__meta">User, AI Coach</span></div><a class="link small" href="coach.html">coach.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Track progress and badges</span><span class="list__meta">User</span></div><a class="link small" href="progress.html">progress.html</a></li>
+          <li class="list__item"><div class="list__body"><span class="list__title">Manage users, content and reports</span><span class="list__meta">Admin</span></div><a class="link small" href="admin.html">admin.html</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <p class="kicker">Sequence diagram</p>
+            <h3>“Take a Challenge”, end to end</h3>
+          </div>
+          <span class="pill">Take a Challenge</span>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step__num">1</span><p><strong>User</strong> opens the assessment. The <strong>Web App</strong> asks for the next <strong>Question</strong> from the current <strong>Challenge</strong>.</p></div>
+          <div class="step"><span class="step__num">2</span><p><strong>User</strong> picks an <strong>Answer</strong>. The app records it in the <strong>AssessmentAttempt</strong> without leaving the page.</p></div>
+          <div class="step"><span class="step__num">3</span><p>On the last question the app hands every answer to <strong>Evaluation</strong>, which scores the attempt.</p></div>
+          <div class="step"><span class="step__num">4</span><p><strong>Evaluation</strong> writes the score and feedback, then <strong>SkillReport</strong> builds the per-category summary.</p></div>
+          <div class="step"><span class="step__num">5</span><p><strong>Progress</strong> is updated with the points earned, and the user lands on the result page.</p></div>
+        </div>
+        <div class="form-note form-note--info" style="margin-top:18px">
+          <span aria-hidden="true" data-icon="info"></span>
+          <span>The chat with the coach is scripted in the browser. It answers from your own data; it does not call a model.</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="card__head">
+        <div>
+          <p class="kicker">Class diagram</p>
+          <h3>Twelve classes, and where each one lives</h3>
+        </div>
+        <span class="pill pill--outline">localStorage</span>
+      </div>
+      <div class="grid grid--3" id="class-map"></div>
+      <p class="small muted" style="margin-top:16px">Associations follow the diagram: a <strong>SkillCategory</strong> aggregates <strong>Challenges</strong>, a <strong>LearningPlan</strong> is composed of <strong>LearningTasks</strong>, and the rest are plain associations. Login needs a password and the admin needs a role and a status, so <strong>User</strong> carries those three extra fields; everything else matches the diagram.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/index.js"></script>
+</body>
+</html>

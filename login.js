@@ -1,4 +1,4 @@
-/* Login form: validation, demo shortcuts, redirect back to where you came from. */
+/* Login form: validation against the stored accounts, redirect back to where you came from. */
 (function () {
   'use strict';
 
@@ -35,26 +35,39 @@
     formError.hidden = false;
   }
 
+  function landAfterLogin(user) {
+    var next = UI.afterLoginTarget();
+    // An admin who did not come from a specific page belongs on the dashboard.
+    if (next === 'index.html' && user.role === 'admin') return 'admin.html';
+    return next;
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     clearErrors();
     var email = emailEl.value.trim();
     var password = passEl.value;
     var valid = true;
+    var firstBad = null;
 
-    if (!email) { setError('email', 'Enter your email address.'); valid = false; }
-    if (!password) { setError('password', 'Enter your password.'); valid = false; }
-    if (!valid) { (email ? passEl : emailEl).focus(); return; }
+    if (!email) { setError('email', 'Enter your email address.'); valid = false; firstBad = firstBad || emailEl; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', 'That does not look like an email address.'); valid = false; firstBad = firstBad || emailEl; }
+    if (!password) { setError('password', 'Enter your password.'); valid = false; firstBad = firstBad || passEl; }
+    if (!valid) { if (firstBad) firstBad.focus(); return; }
 
     var result = HT.login(email, password);
     if (!result.ok) {
       showFormError(result.error);
-      setError('password', result.error.indexOf('password') > -1 ? 'Check this password.' : '');
-      passEl.focus();
+      var onPassword = /password/i.test(result.error);
+      if (onPassword) setError('password', 'Check this password.');
+      else setError('email', 'Check this email address.');
+      (onPassword ? passEl : emailEl).focus();
+      passEl.select && passEl.select();
       return;
     }
+
     UI.toast('Signed in as ' + UI.firstName(result.user.name));
-    location.href = UI.afterLoginTarget();
+    location.href = landAfterLogin(result.user);
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'), function (btn) {

@@ -1,4 +1,4 @@
-/* Registration form: field validation, then a fresh account with a starter plan. */
+/* Registration form: field validation, then a real account that is signed in at once. */
 (function () {
   'use strict';
 
@@ -64,8 +64,10 @@
       return;
     }
 
-    UI.toast('Account created. Welcome, ' + UI.firstName(result.user.name) + '.');
-    location.href = 'index.html';
+    UI.toast('Account created. You are signed in, ' + UI.firstName(result.user.name) + '.');
+    // The account is stored and the session is open, so land on the first step
+    // of the product instead of back on the marketing page.
+    location.href = 'assessment.html';
   });
 
   UI.fillIcons();

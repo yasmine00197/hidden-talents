@@ -283,11 +283,13 @@
       '<a href="coach.html">AI coach</a>' +
       '<a href="progress.html">Progress</a>' +
       '<a href="profile.html">Profile</a>' +
-      '<a href="admin.html">Admin</a>' +
+      (user && user.role === 'admin'
+        ? '<a href="admin.html">Admin dashboard</a>'
+        : '<a href="admin.html">Admin sign-in</a>') +
       '</nav>' +
       '</div>' +
       '<div class="site-footer__note">' +
-      '<span>Demo data, no real accounts. ' + (user ? 'Signed in as ' + esc(user.email) + '.' : 'You are browsing as a visitor.') + '</span>' +
+      '<span>Everything is stored in this browser. ' + (user ? 'Signed in as ' + esc(user.email) + '.' : 'You are browsing as a visitor.') + '</span>' +
       '<button class="btn btn--quiet btn--sm" type="button" data-action="reset-demo">' + icon('refresh') + 'Reset demo data</button>' +
       '</div>' +
       '</div>';
@@ -316,7 +318,12 @@
 
   function requireUser() {
     var user = HT.currentUser();
-    if (!user) { location.replace('login.html'); return null; }
+    if (!user) {
+      // Remember the page she asked for, so sign-in returns her to it.
+      var next = currentFile() + (location.search || '');
+      location.replace('login.html?next=' + encodeURIComponent(next));
+      return null;
+    }
     return user;
   }
 

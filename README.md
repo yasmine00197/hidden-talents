@@ -31,6 +31,23 @@ Three more student accounts are seeded so the admin tables are not empty.
 **Reset demo data** sits in the footer of every page and in the admin dashboard.
 It puts every account, task, attempt and report back to the starting state.
 
+## Accounts and the admin entry
+
+Registering is real. `register.html` checks the name, the email format and the
+password length, refuses an email that already has an account, saves the new
+account with its password and a starter plan, opens the session and takes you
+straight into the assessment. Signing out and back in later works, and the
+session survives a reload because it lives in `localStorage` beside the data.
+Every protected page sends a visitor to the sign-in form and brings them back to
+the page they asked for once they are in.
+
+The admin side has its own way in: the sign-in page links to the dashboard under
+"Platform admin?", and the footer of every page carries the same link.
+`admin.html` opens with one click on **Enter as platform admin**, which signs in
+on the seeded admin account, or with the email and password typed by hand. A
+student account cannot open the dashboard: the page checks the role on the
+session, shows the sign-in card and renders nothing else.
+
 ## Pages
 
 | File | Use case it implements |
@@ -82,15 +99,19 @@ Relationships follow the diagram: `SkillCategory` aggregates `Challenge`,
 ```
 index.html  register.html  login.html  profile.html  assessment.html
 result.html  plan.html  tasks.html  resources.html  coach.html
-progress.html  admin.html  favicon.svg  README.md
-css/style.css
-js/store.js          data layer: seed, localStorage, scoring, badges, admin actions
-js/ui.js             header, footer, icons, floral artwork, guards, toasts
-js/pages/*.js        one script per page
+progress.html  admin.html  favicon.svg  style.css  README.md
+store.js     data layer: seed, localStorage, scoring, badges, admin actions
+ui.js        header, footer, icons, floral artwork, guards, toasts
+index.js register.js login.js profile.js assessment.js result.js plan.js
+tasks.js resources.js coach.js progress.js admin.js   one script per page
 ```
 
 ## Things worth knowing
 
+- The result page opens with the score as a ring that fills and a number that
+  counts up to it, then settles on the band under it. It is drawn with SVG and
+  `requestAnimationFrame`, and with "reduce motion" turned on it shows the final
+  score at once.
 - The coach is scripted in the browser. It reads your plan, tasks, streak and
   last result, and picks a reply from a small set. There is no model behind it
   and no network request anywhere in the site.

@@ -9,6 +9,49 @@
   var meta = document.getElementById('result-meta');
   var esc = UI.esc;
 
+  /* ---- score reveal ------------------------------------------------------
+     The ring is drawn with a dashed stroke that we pull back to the score,
+     while the number counts up beside it. Reduced motion gets the final
+     state straight away. */
+  var RING_RADIUS = 86;
+  var RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+
+  function animateScore(score) {
+    var arc = document.getElementById('score-arc');
+    var num = document.getElementById('score-num');
+    var ring = document.getElementById('score-ring');
+    if (!arc || !num || !ring) return;
+
+    var safe = Math.max(0, Math.min(100, score));
+    var target = RING_LENGTH * (1 - safe / 100);
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function finish() {
+      arc.style.strokeDashoffset = target;
+      num.textContent = String(score);
+      ring.classList.add('is-done');
+    }
+
+    arc.style.strokeDasharray = RING_LENGTH;
+    if (reduced || !window.requestAnimationFrame) { finish(); return; }
+
+    arc.style.strokeDashoffset = RING_LENGTH;
+    num.textContent = '0';
+
+    var duration = 1500;
+    var started = null;
+    function frame(now) {
+      if (started === null) started = now;
+      var t = Math.min(1, (now - started) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      arc.style.strokeDashoffset = RING_LENGTH - (RING_LENGTH - target) * eased;
+      num.textContent = String(Math.round(score * eased));
+      if (t < 1) window.requestAnimationFrame(frame);
+      else finish();
+    }
+    window.requestAnimationFrame(frame);
+  }
+
   var params = new URLSearchParams(location.search);
   var wanted = params.get('attempt');
   var data = null;
@@ -64,7 +107,6 @@
 
   var finished = data.attempt.completedDate || data.attempt.startDate;
   var progress = HT.progressFor(user.userId);
-
   meta.innerHTML = 'Attempt finished ' + esc(UI.formatDate(finished)) + '. ' +
     esc(totalGot + ' of ' + totalMax + ' points') + ' across ' + esc(rows.length) + ' categories.';
 
@@ -77,13 +119,25 @@
     '<div class="stack stack--lg">' +
 
     '<div class="card card--pad-lg">' +
-    '<div class="row" style="gap:28px;align-items:center">' +
-    '<div class="ring" style="--p:' + score + '" role="img" aria-label="Score ' + score + ' out of 100">' +
-    '<div class="ring__label"><span class="ring__num">' + score + '</span><span class="ring__unit">of 100</span></div>' +
+    '<div class="score-hero">' +
+    '<div class="score-hero__figure">' +
+    '<div class="score-ring" id="score-ring" role="img" aria-label="Score ' + score + ' out of 100, ' + esc(band.title) + '">' +
+    '<svg class="score-ring__svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="ht-score-grad" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#e6a4b8"/><stop offset="0.55" stop-color="#cf6f90"/><stop offset="1" stop-color="#b8496c"/>' +
+    '</linearGradient></defs>' +
+    '<circle class="score-ring__track" cx="100" cy="100" r="86"/>' +
+    '<circle class="score-ring__fill" id="score-arc" cx="100" cy="100" r="86"/>' +
+    '</svg>' +
+    '<div class="score-ring__center">' +
+    '<span class="score-ring__num" id="score-num">0</span>' +
+    '<span class="score-ring__of">of 100</span>' +
+    '</div></div>' +
+    '<span class="pill ' + (band.tone === 'ok' ? 'pill--ok' : 'pill--warn') + ' score-hero__band">' + esc(band.title) + '</span>' +
     '</div>' +
-    '<div class="stack stack--sm" style="flex:1 1 230px;min-width:0">' +
-    '<span class="pill ' + (band.tone === 'ok' ? 'pill--ok' : 'pill--warn') + '">' + esc(band.title) + '</span>' +
-    '<h2 style="font-size:1.5rem">Evaluation</h2>' +
+    '<div class="score-hero__copy">' +
+    '<p class="kicker">Evaluation</p>' +
+    '<h2 style="font-size:1.4rem">What the score says</h2>' +
     '<p>' + esc(data.evaluation.feedback) + '</p>' +
     '</div></div></div>' +
 
@@ -145,4 +199,5 @@
 
   UI.decorate();
   UI.fillIcons();
+  animateScore(score);
 })();

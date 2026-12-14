@@ -32,6 +32,14 @@
               <h2 style="font-size:1.5rem">Admin sign in</h2>
               <p class="small muted" id="gate-note">This area is for the platform admin.</p>
             </div>
+
+            <button class="btn btn--block" type="button" id="admin-quick">
+              <span aria-hidden="true" data-icon="lock"></span>Enter as platform admin
+            </button>
+            <p class="small muted" style="text-align:center;margin-top:10px">Opens the dashboard on the seeded admin account, <code>admin@hiddentalents.app</code>.</p>
+
+            <p class="or-rule"><span>or sign in with another admin account</span></p>
+
             <form id="admin-form" novalidate>
               <div class="stack">
                 <div class="form-note form-note--error" id="gate-error" role="alert" hidden>
@@ -39,13 +47,13 @@
                 </div>
                 <div class="field">
                   <label for="admin-email">Admin email</label>
-                  <input class="input" id="admin-email" type="email" autocomplete="email" placeholder="admin@hiddentalents.app" required>
+                  <input class="input" id="admin-email" type="email" autocomplete="email" placeholder="admin@hiddentalents.app" value="admin@hiddentalents.app" required>
                 </div>
                 <div class="field">
                   <label for="admin-password">Password</label>
                   <input class="input" id="admin-password" type="password" autocomplete="current-password" placeholder="Your password" required>
                 </div>
-                <button class="btn btn--block" type="submit">Sign in as admin</button>
+                <button class="btn btn--block btn--ghost" type="submit">Sign in as admin</button>
               </div>
             </form>
             <div class="demo-box">

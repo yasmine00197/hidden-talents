@@ -17,6 +17,20 @@
   }
 
   /* ---- gate -------------------------------------------------------------- */
+  document.getElementById('admin-quick').addEventListener('click', function () {
+    gateError.hidden = true;
+    var result = HT.login('admin@hiddentalents.app', 'admin123');
+    if (!result.ok || result.user.role !== 'admin') {
+      if (result.ok) HT.logout();
+      gateErrorText.textContent = 'The seeded admin password has been changed in this browser. Sign in below with the current one.';
+      gateError.hidden = false;
+      document.getElementById('admin-password').focus();
+      return;
+    }
+    UI.toast('Signed in as the platform admin');
+    location.reload();
+  });
+
   gateForm.addEventListener('submit', function (event) {
     event.preventDefault();
     gateError.hidden = true;
